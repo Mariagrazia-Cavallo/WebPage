@@ -1,130 +1,429 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teaching </title>
+    <title>Teaching</title>
+
     <style>
+
+        /* FONT */
+
         @font-face {
             font-family: 'Fontin';
             src: url('Fontin-Regular.otf') format('opentype');
-        }
-        body {
-            font-size: 16px;
-            font-family: 'Fontin', Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            background-color:#001f3f;
-            color: white; 
-        }
-        a {
-            color: rgb(255, 0, 162);
-        }
-        header, footer {
-            background-color: #001f3f;
-            color: white;
-            text-align: center;
-            padding: 1em 0;
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
         }
 
-        nav {
+        /* COLOR PALETTE */
+
+        :root {
+            color-scheme: dark;
+
+            --background: #001f3f;
+            --text: #F1F4F8;
+            --muted: #BDCADB;
+            --link: #A7C9EF;
+            --heading: #DCE9F8;
+            --bullet: #80A8CF;
+            --rule: rgba(167, 201, 239, 0.25);
+        }
+
+        /* GENERAL STYLE */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--background);
+            color: var(--text);
+            font-family: 'Fontin', Georgia, serif;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
             text-align: center;
-            background-color:  #001f3f;
-            overflow: hidden;
+            padding: 46px 24px 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(30px, 5vw, 40px);
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            padding: 4px 24px 24px;
         }
 
         nav a {
-            float: center;
-            display: block;
-            color: white;
-            text-align: center;
-            padding: 14px 20px;
+            color: var(--link);
+            font-size: 17px;
             text-decoration: none;
+            transition: color 0.2s ease;
         }
 
         nav a:hover {
-            background-color: #ddd;
-            color: black;
+            color: var(--text);
+            text-decoration: underline;
         }
+
+        /* HYPERLINKS */
+
+        a {
+            color: var(--link);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--text);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 4px;
+        }
+
+        /* MAIN CONTENT */
+
         main {
-            padding: 20px;
-        }
-        h1, h2, h3 {
-            color: white;
-        }
-        ul.custom-list {
-            list-style-type: square; /* Changes the marker to a square */
-        }
-        ul.custom-list li {
-            margin: 10px 0; /* Adds space between list items */
-        }
-        /* Flexbox layout for the body */
-        body {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh; /* Ensure body is at least the height of the viewport */
-        }
-
-        /* Content area will take all available space */
-        .content {
             flex: 1;
-            padding: 20px;
-            /* Add a background color for visibility (optional) */
-            background-color:#001f3f;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 16px 32px 56px;
         }
 
-        /* Footer styling */
-        .footer {
-            background-color:  #001f3f;
-            color: white;
-            text-align: center;
-            padding: 10px;
-            margin-top: auto; /* This ensures the footer is pushed to the bottom */
+        /* UNIVERSITY SECTIONS */
+
+        .teaching-section + .teaching-section {
+            margin-top: 30px;
         }
+
+        .university-heading {
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        h2 {
+            color: var(--heading);
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        /* TEACHING POSITION */
+
+        .position {
+            color: var(--muted);
+            font-size: 15px;
+            font-style: italic;
+            margin: 3px 0 0;
+        }
+
+        /* COURSE LIST AND BULLET POINTS */
+
+        .course-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .course {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .course::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--bullet);
+        }
+
+        .course + .course {
+            margin-top: 14px;
+        }
+
+        /* COURSE TITLES */
+
+        .course-title {
+            color: var(--text);
+            font-size: 18px;
+            line-height: 1.45;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        /* COURSE DETAILS */
+
+        .course-details {
+            color: var(--muted);
+            font-size: 15px;
+            margin: 2px 0 0;
+        }
+
+        /* FOOTER */
+
+        footer {
+            color: var(--muted);
+            text-align: center;
+            padding: 24px 20px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 768px) {
+
+            main {
+                padding: 16px 24px 40px;
+            }
+
+            header {
+                padding-top: 35px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            body {
+                font-size: 16px;
+            }
+
+            header {
+                padding: 28px 16px 10px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                gap: 24px;
+                padding-bottom: 20px;
+            }
+
+            main {
+                padding: 12px 18px 35px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .university-heading {
+                margin-bottom: 12px;
+                padding-bottom: 7px;
+            }
+
+            .course {
+                padding-left: 15px;
+            }
+
+            .course::before {
+                top: 10px;
+                width: 4px;
+                height: 4px;
+            }
+
+            .course-title {
+                font-size: 17px;
+            }
+
+            .course-details,
+            .position {
+                font-size: 15px;
+            }
+
+            .course + .course {
+                margin-top: 12px;
+            }
+
+            .teaching-section + .teaching-section {
+                margin-top: 26px;
+            }
+
+        }
+
     </style>
+
 </head>
+
 <body>
+
+    <!-- HEADER -->
+
     <header>
-       
         <h1>Teaching</h1>
     </header>
 
-    <nav>
+
+    <!-- NAVIGATION -->
+
+    <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="Research.html">Research & Policy</a>
-    
+        <a href="Research.html">Research &amp; Policy</a>
     </nav>
 
-    <main>
-        <section id="teaching">
-            <p>  University of Lausanne (Lecturer) </p>
-            <ul class="custom-list">
-                <li> <strong><span style="color: #0474C4;">Experimental Methods</span></strong>, Spring 2026 <em>(Master)</em><br> </li> 
-                 
-        
+
+    <main id="teaching">
+
+        <!-- UNIVERSITY OF LAUSANNE -->
+
+        <section class="teaching-section">
+
+            <div class="university-heading">
+
+                <h2>University of Lausanne</h2>
+
+                <p class="position">
+                    Lecturer
+                </p>
+
+            </div>
+
+            <ul class="course-list" role="list">
+
+                <li class="course">
+
+                    <h3 class="course-title">
+                        Experimental Methods
+                    </h3>
+
+                    <p class="course-details">
+                        Master &middot; Spring 2026
+                    </p>
+
+                </li>
+
             </ul>
-            
-            <p>  University of Bristol (Graduate Teaching Assistant)</p>
-            <ul class="custom-list">
-                <li> <strong><span style="color: #0474C4;">Mathematics for Economics</span></strong> <em>(Bachelor)</em><br> </li> 
-                <li> <strong><span style="color: #0474C4;">Probability, Statistics and Econometrics</span></strong> <em>(Bachelor)</em><br></li> 
-        
-            </ul>
-            <p>  University of Salerno (Teaching Assistant)</p>
-            <ul class="custom-list">
-                
-                <li> <strong><span style="color: #0474C4;">Macroeconomics</span></strong><em> (Bachelor)</em><br> </li>
-            </ul>
+
         </section>
+
+
+        <!-- UNIVERSITY OF BRISTOL -->
+
+        <section class="teaching-section">
+
+            <div class="university-heading">
+
+                <h2>University of Bristol</h2>
+
+                <p class="position">
+                    Graduate Teaching Assistant
+                </p>
+
+            </div>
+
+            <ul class="course-list" role="list">
+
+                <li class="course">
+
+                    <h3 class="course-title">
+                        Mathematics for Economics
+                    </h3>
+
+                    <p class="course-details">
+                        Bachelor
+                    </p>
+
+                </li>
+
+                <li class="course">
+
+                    <h3 class="course-title">
+                        Probability, Statistics and Econometrics
+                    </h3>
+
+                    <p class="course-details">
+                        Bachelor
+                    </p>
+
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- UNIVERSITY OF SALERNO -->
+
+        <section class="teaching-section">
+
+            <div class="university-heading">
+
+                <h2>University of Salerno</h2>
+
+                <p class="position">
+                    Teaching Assistant
+                </p>
+
+            </div>
+
+            <ul class="course-list" role="list">
+
+                <li class="course">
+
+                    <h3 class="course-title">
+                        Macroeconomics
+                    </h3>
+
+                    <p class="course-details">
+                        Bachelor
+                    </p>
+
+                </li>
+
+            </ul>
+
+        </section>
+
     </main>
 
-    <footer class="footer">
+
+    <!-- FOOTER -->
+
+    <footer>
         <p>&copy; 2026 Mariagrazia Cavallo. All rights reserved.</p>
     </footer>
+
 </body>
 </html>
-
-
