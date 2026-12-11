@@ -1,337 +1,773 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research</title>
+
     <style>
+
+        /* FONT */
+
         @font-face {
             font-family: 'Fontin';
             src: url('Fontin-Regular.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* COLOR PALETTE */
+
+        :root {
+            color-scheme: dark;
+
+            --background: #001f3f;
+            --text: #F1F4F8;
+            --muted: #BDCADB;
+            --link: #A7C9EF;
+            --heading: #DCE9F8;
+            --award: #E1C797;
+            --bullet: #80A8CF;
+            --rule: rgba(167, 201, 239, 0.25);
+        }
+
+        /* GENERAL STYLE */
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            font-size: 16px;
-            font-family: 'Fontin', Arial, sans-serif;
             margin: 0;
             padding: 0;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
-            background-color:#001f3f;
-            color: white; 
-            line-height: 1.8;
-        }
-        a {
-            color: #80A8FF;
-        }
-        
-        header, footer {
-            background-color: #001f3f;
-            color: white;
-            text-align: center;
-            padding: 1em 0;
+            background-color: var(--background);
+            color: var(--text);
+            font-family: 'Fontin', Georgia, serif;
+            font-size: 17px;
+            line-height: 1.6;
         }
 
-        nav {
+        /* HEADER */
+
+        header {
             text-align: center;
-            background-color:  #001f3f;
-            overflow: hidden;
+            padding: 46px 24px 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(30px, 5vw, 40px);
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            padding: 4px 24px 24px;
         }
 
         nav a {
-            float: center;
-            display: block;
-            color: white;
-            text-align: center;
-            padding: 14px 20px;
+            color: var(--link);
+            font-size: 17px;
             text-decoration: none;
+            transition: color 0.2s ease;
         }
 
         nav a:hover {
-            background-color: #ddd;
-            color: black;
+            color: var(--text);
+            text-decoration: underline;
         }
+
+        /* HYPERLINKS */
+
+        a {
+            color: var(--link);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--text);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 4px;
+        }
+
+        /* MAIN CONTENT */
 
         main {
             flex: 1;
-            padding: 20px;
-            background-color:#001f3f;
-            
-            display: flex;
-            justify-content: center;
-        }
-
-        .content-wrapper {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-start;
             width: 100%;
-            max-width: 1200px;
-            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 16px 32px 56px;
         }
 
-        .profile-section {
-            text-align: left;
-            flex: 1 1 300px;
-        }
+        /* RESEARCH SECTIONS */
 
-        .profile-photo {
-            border-radius: 50%;
-            width: 100%;
-            max-width: 300px;
-            height: auto;
-            object-fit: cover;
-        }
-
-        .cv-email-container {
-            margin-top: 20px;
-        }
-
-        .about-content {
-            flex: 2 1 600px;
-            text-align: justify;
-        }
-
-        h1, h2, h3 {
-            color: white
-        }
-
-        .footer {
-            background-color: #001f3f;
-            color: white;
-            text-align: center;
-            padding: 10px;
-            margin-top: auto;
-        }
-
-        .paper-image {
-            width: 100%;
-            max-width: 400px;
-            height: auto;
-            margin-top: 20px;
-        }
-        .abstract-content {
-            padding: 10px;
-            border: 1px solid #0474C4;
-            background-color: #7ebcf6;
-            color: black;
-            margin-top: 10px;
-            border-radius: 5px;
-            text-align: justify;
-        }
-
-        /* On mobile screens (480px or smaller) */
-        @media (max-width: 480px) {
-            .image-container {
-                flex-direction: column; /* Stack images vertically */
-                gap: 20px; /* Reduce the gap for smaller screens */
-            }
-        
-            .paper-image {
-                max-width: 90%; /* Reduce image width on small screens */
-                margin: 0 auto; /* Center images on smaller screens */
-            }
+        .research-section + .research-section {
+            margin-top: 42px;
         }
 
         h2 {
-            color: #5777f6e8;
-            padding: 10px;
-            border-radius: 5px;
+            color: var(--heading);
+            font-size: 27px;
+            font-weight: 400;
+            line-height: 1.3;
+            margin: 0 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        /* PAPER LIST AND BULLET POINTS */
+
+        .paper-list {
+            list-style: none;
+            padding: 0;
             margin: 0;
         }
 
-        /* Media Queries for Responsiveness */
+        .paper {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .paper::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--bullet);
+        }
+
+        .paper + .paper {
+            margin-top: 18px;
+        }
+
+        /* PAPER TITLES */
+
+        .paper-title {
+            color: var(--text);
+            font-size: 19px;
+            line-height: 1.45;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .paper p {
+            margin: 3px 0 0;
+            font-size: 16px;
+        }
+
+        /* COAUTHORS */
+
+        .coauthors {
+            color: var(--muted);
+        }
+
+        .coauthors a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .coauthors a:hover {
+            color: var(--text);
+            text-decoration: underline;
+        }
+
+        /* PUBLICATION DETAILS */
+
+        .publication {
+            color: var(--muted);
+        }
+
+        /* AWARDS */
+
+        .paper .award {
+            color: var(--award);
+            margin-top: 7px;
+            font-size: 16px;
+        }
+
+        /* PAPER LINKS */
+
+        .paper .paper-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 3px 12px;
+            margin-top: 6px;
+            font-size: 15px;
+        }
+
+        .paper-links a {
+            color: var(--link);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .paper-links a:hover {
+            color: var(--text);
+        }
+
+        .paper-links span {
+            color: var(--muted);
+        }
+
+        /* FOOTER */
+
+        footer {
+            color: var(--muted);
+            text-align: center;
+            padding: 24px 20px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
         @media (max-width: 768px) {
-            nav a {
-                float: none;
-                text-align: center;
-                padding: 10px;
-            }
 
             main {
-                padding: 10px;
+                padding: 16px 24px 40px;
             }
 
-            .paper-image {
-                max-width: 100%;
+            header {
+                padding-top: 35px;
             }
 
-            .abstract-content {
-                font-size: 14px;
+            h2 {
+                font-size: 25px;
             }
+
+            .research-section + .research-section {
+                margin-top: 35px;
+            }
+
         }
 
         @media (max-width: 480px) {
+
             body {
+                font-size: 16px;
+            }
+
+            header {
+                padding: 28px 16px 10px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                gap: 24px;
+                padding-bottom: 20px;
+            }
+
+            main {
+                padding: 12px 18px 35px;
+            }
+
+            h2 {
+                font-size: 24px;
+                margin-bottom: 16px;
+            }
+
+            .paper {
+                padding-left: 15px;
+            }
+
+            .paper::before {
+                top: 10px;
+                width: 4px;
+                height: 4px;
+            }
+
+            .paper-title {
+                font-size: 18px;
+            }
+
+            .paper p,
+            .paper .award {
+                font-size: 15px;
+            }
+
+            .paper .paper-links {
                 font-size: 14px;
+                gap: 4px 9px;
             }
 
-            nav a {
-                padding: 8px;
+            .paper + .paper {
+                margin-top: 17px;
             }
 
-            header h1 {
-                font-size: 1.5em;
+            .research-section + .research-section {
+                margin-top: 32px;
             }
 
-            .custom-list li, .abstract-content {
-                font-size: 14px;
-            }
-
-            .paper-image {
-                max-width: 90%;
-            }
         }
-        /* Ensure that all hidden text sections are initially hidden */
-        .hiddenText {
-            display: none; /* This hides the text initially */
-        }
+
     </style>
-    <script>
-            function toggleText(id) {
-                var text = document.getElementById(id);
-                if (text.style.display === "none") {
-                    text.style.display = "block"; // Show the text
-                } else {
-                    text.style.display = "none"; // Hide the text
-                }
-            }
-        </script>
-</head>
-<body>
-    <header>
 
-        <h1>Research & Policy</h1>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>Research &amp; Policy</h1>
     </header>
-    <nav>
+
+    <!-- NAVIGATION -->
+
+    <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="Teaching.html">Teaching</a>
     </nav>
 
-    <main>
-        <section id="research">
-            <h2><span style="color: #0474C4;">Working Papers</span></h2>
-            <ul class="custom-list">
-                <li>“Matching with Weak Preferences: Redesigning Teacher Assignment in Italy”, with 
-                    <a href="https://www.battaldogan.com/" target="_blank"><span style="color: #80A8FF;">Battal Dogan</span></a>. 
-                    <a href="WGSP2.pdf" target="_blank">[PDF]</a> 
-                    <br>
-                   
-                    <ul>
-                         <!-- <br> -->
-                        <li><span style="color: #5777f6e8;">“Best Paper Award” and “Exemplary Track Paper Award in Applied Modeling” at the 25th ACM Conference on Economics and Computation (2024)</span></li>
-                        <li><span style="color: #5777f6e8;">Proceedings of the 25th ACM Conference on Economics and Computation (2024)</span> <a href="https://dl.acm.org/doi/10.1145/3670865.3673643" target="_blank"><span style="color: #80A8FF;">[PDF Extended Abstract]</span></a></li>
-                   
-                    </ul>
-                
-                    </div>
-                </li>
+    <main id="research">
 
-                
-            </ul>
+        <!-- ====================================== -->
+        <!-- WORKING PAPERS                         -->
+        <!-- ====================================== -->
 
-            <h2><span style="color: #0474C4;">Work in Progress</span></h2>
-            <ul class="custom-list">
+        <section class="research-section">
 
-                <li>“How far can admission priorities go?” with 
-                    <a href="https://simonburgesseconomics.co.uk/" target="_blank"><span style="color: #80A8FF;">Simon Burgess</span></a>, 
-                    <a href="https://ecantill.ulb.be/" target="_blank">Estelle Cantillon</a> and
-                    <a href="https://sites.google.com/view/ellengreaves/" target="_blank">Ellen Greaves</a>.</li>
+            <h2>Working Papers</h2>
 
+            <ul class="paper-list" role="list">
 
+                <li class="paper">
 
-                <li>“Job Attribute Design and Labor Market Inequality” with 
-                    <a href="https://inaciobo.com/" target="_blank"><span style="color: #80A8FF;">Inácio Bó</span></a> and
-                    <a href="https://www.hakimov.info/" target="_blank"> Rustamdjan Hakimov</a>.</li>
+                    <h3 class="paper-title">
+                        Matching with Weak Preferences:
+                        Redesigning Teacher Assignment in Italy
+                    </h3>
 
+                    <p class="coauthors">
+                        with
+                        <a href="https://www.battaldogan.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">Battal Dogan</a>
+                    </p>
 
+                    <p class="award">
+                        Best Paper Award and Exemplary Track Paper Award
+                        in Applied Modeling at the 25th ACM Conference
+                        on Economics and Computation (2024)
+                    </p>
 
-                <li>“Retention Policies in Dynamic Matching Markets”. 
-     <br>
-                   
-                </li>
+                    <p class="publication">
+                        Proceedings of the 25th ACM Conference
+                        on Economics and Computation (2024)
+                    </p>
 
+                    <p class="paper-links">
 
+                        <a href="WGSP2.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">PDF</a>
 
-                
-                
-                
-                
-                <li>“<em>Choosing in the Dark</em>. Information Revelation and Teacher Distribution”.
-                    <br>
-                            
-                </li>
-                
-                <li>“The Italian North-South Divide. Market Design for Balanced Teacher Reassignment”.</li>
-                <li>“Solving High-Dimensional Portfolio Choice Models in School Choice”.</li>
-                
-            </ul>
-            <h2><span style="color: #0474C4;">Publications</span></h2>
-            <ul class="custom-list">
-                <li>“The Economics of Age-at-School Entry: Insights from Evidence and Methods”, with 
-                    <a href="https://www.utsc.utoronto.ca/people/dhuey/" target="_blank">Elizabeth Dhuey</a>, 
-                    <a href="https://sites.google.com/site/lucafumarco/home" target="_blank">Luca Fumarco</a>, 
-                    <a href="https://be.linkedin.com/in/levihalewyck" target="_blank">Levi Halewyck</a>, 
-                    <a href="https://sites.google.com/view/simontermeulen/home" target="_blank">Simon ter Meulen</a>. 
-                </li>
-                <em>Accepted</em> for publication in the <span style="color:#5777f6e8;"> Journal of Economic Literature</span>, <a href="https://www.ifo.de/DocDL/cesifo1_wp12545.pdf" target="_blank"> [CESifo WP]</a>, <a href="https://docs.iza.org/dp18373.pdf" target="_blank"> [IZA DP]</a>, <a href="https://edworkingpapers.com/sites/default/files/ai26-1383.pdf" target="_blank"> [EdWorkingPaper]</a>, <a href="https://www.econstor.eu/bitstream/10419/335634/1/GLO-DP-1707.pdf" target="_blank"> [GLO DP]</a>
-                
-                <li>“Lost in Translation: Reading and Math Performance of Second-Generation Immigrant Children in Italy”, 
-                    with <a href="https://sites.google.com/view/giuseppe-russo/home" target="_blank"><span style="color: #80A8FF;">Giuseppe Russo</span></a>, 
-                   <span style="color:#5777f6e8;">Journal of Human Capital</span>, Volume 19, Number 1, 2025, <a href="https://www.journals.uchicago.edu/doi/10.1086/734386" target="_blank"> [Paper]</a>. 
-                    <a href="LIT.pdf" target="_blank">[PDF (WP Version)]</a>
-                    <br>
-            
-                  
+                        <span aria-hidden="true">·</span>
 
-                </li>
-            </ul>
+                        <a href="https://dl.acm.org/doi/10.1145/3670865.3673643"
+                           target="_blank"
+                           rel="noopener noreferrer">Extended Abstract</a>
 
-            <h2><span style="color: #0474C4;">Policy Writing</span></h2>
-            <ul class="custom-list">
-                <li>“Modifying school choice for more equitable access in England” (2025), with 
-                    <a href="https://simonburgesseconomics.co.uk/" target="_blank">Simon Burgess</a>, 
-                    <a href="https://ecantill.ulb.be/" target="_blank">Estelle Cantillon</a>, 
-                    <a href="https://sites.google.com/view/ellengreaves/" target="_blank">Ellen Greaves</a>. <br>
-                    <a href="modifying-school-choice-for-more-equitable-access-in-england-2025.pdf" target="_blank"> Policy Report [PDF] 
-                        <br> 
-                        
-                    <a href="Policy_brieﬁng-Modifying_school_choice_for_more_equitable_access_in_England.pdf" target="_blank"> Policy Briefing [PDF] <br>
-                        <a href="https://economics.blogs.bristol.ac.uk/2025/11/06/access-to-highly-effective-schools-the-case-for-reform/" target="_blank"> [Economics Blog]</a></a>
-                    <br>
-            
-                </li>
+                    </p>
 
-
-
-                <li>“School Admissions in England: The Rules Schools Choose on Which Pupils to Admit” (2023), with 
-                    <a href="https://simonburgesseconomics.co.uk/" target="_blank">Simon Burgess</a>, 
-                    <a href="https://ecantill.ulb.be/" target="_blank">Estelle Cantillon</a>, 
-                    <a href="https://sites.google.com/view/ellengreaves/" target="_blank">Ellen Greaves</a>, 
-                    <a href="https://www.westminster.ac.uk/about-us/our-people/directory/zhang-min" target="_blank">Min Zhang</a>. <br>
-                    <a href="admissioncriteria.pdf" target="_blank"> Policy Report [PDF] 
-                        <br> <a href="https://economics.blogs.bristol.ac.uk/2023/03/01/who-gets-in-where-you-live-matters-for-where-you-go-to-school/" target="_blank"> [Economics Blog]</a></a>
-                    <br>
-                
                 </li>
 
             </ul>
 
-            
         </section>
+
+
+        <!-- ====================================== -->
+        <!-- WORK IN PROGRESS                       -->
+        <!-- ====================================== -->
+
+        <section class="research-section">
+
+            <h2>Work in Progress</h2>
+
+            <ul class="paper-list" role="list">
+
+                <!-- Paper 1 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        How far can admission priorities go?
+                    </h3>
+
+                    <p class="coauthors">
+                        with
+                        <a href="https://simonburgesseconomics.co.uk/"
+                           target="_blank"
+                           rel="noopener noreferrer">Simon Burgess</a>,
+                        <a href="https://ecantill.ulb.be/"
+                           target="_blank"
+                           rel="noopener noreferrer">Estelle Cantillon</a>
+                        and
+                        <a href="https://sites.google.com/view/ellengreaves/"
+                           target="_blank"
+                           rel="noopener noreferrer">Ellen Greaves</a>
+                    </p>
+
+                </li>
+
+
+                <!-- Paper 2 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        Ambition Without Insurance:
+                        Gender Gap in Gender-Blind College Admissions
+                    </h3>
+
+                    <p class="coauthors">
+                        with
+                        <a href="https://inaciobo.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">Inácio Bó</a>,
+                        <a href="https://www.hakimov.info/"
+                           target="_blank"
+                           rel="noopener noreferrer">Rustamdjan Hakimov</a>,
+                        and
+                        <a href="https://ch.linkedin.com/in/tanzhou-liu-62a847109"
+                           target="_blank"
+                           rel="noopener noreferrer">Tanzhou Liu</a>
+                    </p>
+
+                </li>
+
+
+                <!-- Paper 3 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        Job Attribute Design and Labor Market Inequality
+                    </h3>
+
+                    <p class="coauthors">
+                        with
+                        <a href="https://inaciobo.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">Inácio Bó</a>
+                        and
+                        <a href="https://www.hakimov.info/"
+                           target="_blank"
+                           rel="noopener noreferrer">Rustamdjan Hakimov</a>
+                    </p>
+
+                </li>
+
+
+                <!-- Paper 4 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        Retention Policies in Dynamic Matching Markets
+                    </h3>
+
+                </li>
+
+
+                <!-- Paper 5 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        <em>Choosing in the Dark</em>.
+                        Information Revelation and Teacher Distribution
+                    </h3>
+
+                </li>
+
+
+                <!-- Paper 6 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        The Italian North-South Divide.
+                        Market Design for Balanced Teacher Reassignment
+                    </h3>
+
+                </li>
+
+
+                <!-- Paper 7 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        Solving High-Dimensional Portfolio Choice Models
+                        in School Choice
+                    </h3>
+
+                </li>
+
+            </ul>
+
         </section>
+
+
+        <!-- ====================================== -->
+        <!-- PUBLICATIONS                           -->
+        <!-- ====================================== -->
+
+        <section class="research-section">
+
+            <h2>Publications</h2>
+
+            <ul class="paper-list" role="list">
+
+                <!-- Publication 1 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        The Economics of Age-at-School Entry:
+                        Insights from Evidence and Methods
+                    </h3>
+
+                    <p class="coauthors">
+                        with
+                        <a href="https://www.utsc.utoronto.ca/people/dhuey/"
+                           target="_blank"
+                           rel="noopener noreferrer">Elizabeth Dhuey</a>,
+                        <a href="https://sites.google.com/site/lucafumarco/home"
+                           target="_blank"
+                           rel="noopener noreferrer">Luca Fumarco</a>,
+                        <a href="https://be.linkedin.com/in/levihalewyck"
+                           target="_blank"
+                           rel="noopener noreferrer">Levi Halewyck</a>,
+                        and
+                        <a href="https://sites.google.com/view/simontermeulen/home"
+                           target="_blank"
+                           rel="noopener noreferrer">Simon ter Meulen</a>
+                    </p>
+
+                    <p class="publication">
+                        <em>Journal of Economic Literature</em>,
+                        Volume 64, Number 4, 2026
+                    </p>
+
+                    <p class="paper-links">
+
+                        <a href="https://www.aeaweb.org/articles?id=10.1257/jel.20261809"
+                           target="_blank"
+                           rel="noopener noreferrer">Paper</a>
+
+                        <span aria-hidden="true">·</span>
+
+                        <a href="https://www.ifo.de/DocDL/cesifo1_wp12545.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">CESifo WP</a>
+
+                        <span aria-hidden="true">·</span>
+
+                        <a href="https://docs.iza.org/dp18373.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">IZA DP</a>
+
+                        <span aria-hidden="true">·</span>
+
+                        <a href="https://edworkingpapers.com/sites/default/files/ai26-1383.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">EdWorkingPaper</a>
+
+                        <span aria-hidden="true">·</span>
+
+                        <a href="https://www.econstor.eu/bitstream/10419/335634/1/GLO-DP-1707.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">GLO DP</a>
+
+                    </p>
+
+                </li>
+
+
+                <!-- Publication 2 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        Lost in Translation: Reading and Math Performance
+                        of Second-Generation Immigrant Children in Italy
+                    </h3>
+
+                    <p class="coauthors">
+                        with
+                        <a href="https://sites.google.com/view/giuseppe-russo/home"
+                           target="_blank"
+                           rel="noopener noreferrer">Giuseppe Russo</a>
+                    </p>
+
+                    <p class="publication">
+                        <em>Journal of Human Capital</em>,
+                        Volume 19, Number 1, 2025
+                    </p>
+
+                    <p class="paper-links">
+
+                        <a href="https://www.journals.uchicago.edu/doi/10.1086/734386"
+                           target="_blank"
+                           rel="noopener noreferrer">Paper</a>
+
+                        <span aria-hidden="true">·</span>
+
+                        <a href="LIT.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">PDF (WP Version)</a>
+
+                    </p>
+
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ====================================== -->
+        <!-- POLICY WRITING                         -->
+        <!-- ====================================== -->
+
+        <section class="research-section">
+
+            <h2>Policy Writing</h2>
+
+            <ul class="paper-list" role="list">
+
+                <!-- Policy Paper 1 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        Modifying school choice for more equitable
+                        access in England (2025)
+                    </h3>
+
+                    <p class="coauthors">
+                        with
+                        <a href="https://simonburgesseconomics.co.uk/"
+                           target="_blank"
+                           rel="noopener noreferrer">Simon Burgess</a>,
+                        <a href="https://ecantill.ulb.be/"
+                           target="_blank"
+                           rel="noopener noreferrer">Estelle Cantillon</a>,
+                        and
+                        <a href="https://sites.google.com/view/ellengreaves/"
+                           target="_blank"
+                           rel="noopener noreferrer">Ellen Greaves</a>
+                    </p>
+
+                    <p class="paper-links">
+
+                        <a href="modifying-school-choice-for-more-equitable-access-in-england-2025.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">Policy Report [PDF]</a>
+
+                        <span aria-hidden="true">·</span>
+
+                        <a href="Policy_brieﬁng-Modifying_school_choice_for_more_equitable_access_in_England.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">Policy Briefing [PDF]</a>
+
+                        <span aria-hidden="true">·</span>
+
+                        <a href="https://economics.blogs.bristol.ac.uk/2025/11/06/access-to-highly-effective-schools-the-case-for-reform/"
+                           target="_blank"
+                           rel="noopener noreferrer">Economics Blog</a>
+
+                    </p>
+
+                </li>
+
+
+                <!-- Policy Paper 2 -->
+
+                <li class="paper">
+
+                    <h3 class="paper-title">
+                        School Admissions in England:
+                        The Rules Schools Choose on Which Pupils
+                        to Admit (2023)
+                    </h3>
+
+                    <p class="coauthors">
+                        with
+                        <a href="https://simonburgesseconomics.co.uk/"
+                           target="_blank"
+                           rel="noopener noreferrer">Simon Burgess</a>,
+                        <a href="https://ecantill.ulb.be/"
+                           target="_blank"
+                           rel="noopener noreferrer">Estelle Cantillon</a>,
+                        <a href="https://sites.google.com/view/ellengreaves/"
+                           target="_blank"
+                           rel="noopener noreferrer">Ellen Greaves</a>,
+                        and
+                        <a href="https://www.westminster.ac.uk/about-us/our-people/directory/zhang-min"
+                           target="_blank"
+                           rel="noopener noreferrer">Min Zhang</a>
+                    </p>
+
+                    <p class="paper-links">
+
+                        <a href="admissioncriteria.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">Policy Report [PDF]</a>
+
+                        <span aria-hidden="true">·</span>
+
+                        <a href="https://economics.blogs.bristol.ac.uk/2023/03/01/who-gets-in-where-you-live-matters-for-where-you-go-to-school/"
+                           target="_blank"
+                           rel="noopener noreferrer">Economics Blog</a>
+
+                    </p>
+
+                </li>
+
+            </ul>
+
+        </section>
+
     </main>
+
+
+    <!-- FOOTER -->
 
     <footer>
         <p>&copy; 2026 Mariagrazia Cavallo. All rights reserved.</p>
     </footer>
+
 </body>
 </html>
-
-
-
-
-
-
-
