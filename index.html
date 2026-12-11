@@ -1,228 +1,621 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mariagrazia Cavallo - University of Lausanne - Ph.D. in Economics at the University of Bristol. Research interests: Matching, Market Design, Economics of Education, and Computational Methods.">
-    <title> Mariagrazia Cavallo - University of Lausanne </title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Mariagrazia Cavallo - University of Lausanne - Ph.D. in Economics at the University of Bristol. Research interests: Matching, Market Design, Economics of Education, and Computational Methods.">
+
+    <title>Mariagrazia Cavallo - University of Lausanne</title>
+
     <link rel="icon" href="download (3).png">
+
     <style>
+
+        /* FONT */
+
         @font-face {
             font-family: 'Fontin';
             src: url('Fontin-Regular.otf') format('opentype');
-        }
-        
-        body {
-            font-size: 16px;
-            font-family: 'Fontin', Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            background-color:#001f3f;
-            color: white; 
-        }
-        a {
-            color: #80A8FF;
-        }
-        
-        header, footer {
-            background-color: #001f3f;
-            color: white;
-            text-align: center;
-            padding: 1em 0;
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
         }
 
-        nav {
+        /* COLOR PALETTE */
+
+        :root {
+            color-scheme: dark;
+
+            --background: #001f3f;
+            --text: #F1F4F8;
+            --muted: #BDCADB;
+            --link: #A7C9EF;
+            --heading: #DCE9F8;
+            --bullet: #80A8CF;
+            --rule: rgba(167, 201, 239, 0.25);
+        }
+
+        /* GENERAL STYLE */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--background);
+            color: var(--text);
+            font-family: 'Fontin', Georgia, serif;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
             text-align: center;
-            background-color:  #001f3f;
-            overflow: hidden;
+            padding: 46px 24px 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(30px, 5vw, 40px);
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            padding: 4px 24px 24px;
         }
 
         nav a {
-            float: center;
-            display: block;
-            color: white;
-            text-align: center;
-            padding: 14px 20px;
+            color: var(--link);
+            font-size: 17px;
             text-decoration: none;
+            transition: color 0.2s ease;
         }
 
         nav a:hover {
-            background-color: #ddd;
-            color: black;
+            color: var(--text);
+            text-decoration: underline;
         }
+
+        /* HYPERLINKS */
+
+        a {
+            color: var(--link);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--text);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 4px;
+        }
+
+        /* MAIN CONTENT */
 
         main {
             flex: 1;
-            padding: 20px;
-            background-color:#001f3f;
-            
-            display: flex;
-            justify-content: center;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 16px 32px 56px;
         }
 
         .content-wrapper {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-start;
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+            align-items: start;
+            gap: 48px;
             width: 100%;
-            max-width: 1200px;
-            gap: 30px;
+            padding-top: 24px;
+            border-top: 1px solid var(--rule);
         }
 
+        /* PROFILE SECTION */
+
         .profile-section {
+            width: 100%;
             text-align: left;
-            flex: 1 1 300px;
+            min-width: 0;
         }
 
         .profile-photo {
-            border-radius: 50%;
+            display: block;
             width: 100%;
-            max-width: 300px;
-            height: auto;
+            max-width: 250px;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            margin: 0 auto;
         }
+
+        /* CV AND CONTACT INFORMATION */
 
         .cv-email-container {
-            margin-top: 20px;
+            margin-top: 24px;
+            font-size: 15px;
+            line-height: 1.6;
         }
+
+        .cv-link {
+            display: block;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--rule);
+            font-size: 17px;
+        }
+
+        .contact-item {
+            margin-bottom: 14px;
+        }
+
+        .contact-label {
+            display: block;
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .contact-item a {
+            color: var(--link);
+            overflow-wrap: anywhere;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--text);
+            text-decoration: underline;
+        }
+
+        /* ABOUT SECTION */
 
         .about-content {
-            flex: 2 1 600px;
-            text-align: justify;
+            min-width: 0;
+            text-align: left;
         }
 
-        h1, h2, h3 {
-            color: white
+        h2 {
+            color: var(--heading);
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.3;
+            margin: 0 0 18px;
         }
 
-        .footer {
-            background-color: #001f3f;
-            color: white;
-            text-align: center;
-            padding: 10px;
-            margin-top: auto;
+        .about-content p {
+            font-size: 17px;
+            line-height: 1.75;
+            margin: 0 0 18px;
         }
+
+        .about-content a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .about-content a:hover {
+            color: var(--text);
+            text-decoration: underline;
+        }
+
+        /* RESEARCH FIELDS */
+
+        .research-fields {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .research-fields h3 {
+            color: var(--heading);
+            font-size: 19px;
+            font-weight: 400;
+            margin: 0 0 8px;
+        }
+
+        .field-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 10px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            color: var(--link);
+            font-size: 16px;
+        }
+
+        .field-list li {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .field-list li:not(:last-child)::after {
+            content: "·";
+            color: var(--bullet);
+            margin-left: 10px;
+        }
+
+        /* RESEARCH IMAGE */
 
         .paper-image {
+            display: block;
             width: 100%;
             max-width: 400px;
             height: auto;
-            margin-top: 20px;
+            margin-top: 24px;
         }
 
-        /* Media Queries for Responsiveness */
+        /* FOOTER */
+
+        footer {
+            color: var(--muted);
+            text-align: center;
+            padding: 24px 20px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* TABLET RESPONSIVENESS */
+
         @media (max-width: 768px) {
+
+            header {
+                padding-top: 35px;
+            }
+
+            main {
+                padding: 16px 24px 40px;
+            }
+
             .content-wrapper {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            nav a {
-                float: none;
-                text-align: center;
-            }
-
-            .profile-section {
-                text-align: center;
-            }
-
-            .about-content {
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            body {
-                font-size: 14px;
-            }
-
-            nav a {
-                padding: 10px;
+                grid-template-columns: 200px minmax(0, 1fr);
+                gap: 28px;
             }
 
             .profile-photo {
                 max-width: 200px;
             }
 
-            .paper-image {
-                max-width: 100%;
+            .about-content p {
+                font-size: 16px;
             }
+
+            h2 {
+                font-size: 22px;
+            }
+
         }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 600px) {
+
+            .content-wrapper {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 30px;
+            }
+
+            .profile-section {
+                text-align: center;
+            }
+
+            .profile-photo {
+                max-width: 210px;
+            }
+
+            .cv-email-container {
+                max-width: 350px;
+                margin: 20px auto 0;
+            }
+
+            .cv-link {
+                padding-bottom: 12px;
+                margin-bottom: 12px;
+            }
+
+            .contact-item {
+                margin-bottom: 10px;
+            }
+
+            .about-content {
+                text-align: left;
+            }
+
+            .paper-image {
+                margin: 24px auto 0;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            body {
+                font-size: 16px;
+            }
+
+            header {
+                padding: 28px 16px 10px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                gap: 24px;
+                padding-bottom: 20px;
+            }
+
+            main {
+                padding: 12px 18px 35px;
+            }
+
+            .content-wrapper {
+                padding-top: 20px;
+            }
+
+            .profile-photo {
+                max-width: 190px;
+            }
+
+            h2 {
+                font-size: 22px;
+                margin-bottom: 14px;
+            }
+
+            .about-content p {
+                font-size: 16px;
+                line-height: 1.65;
+            }
+
+            .research-fields h3 {
+                font-size: 18px;
+            }
+
+            .field-list {
+                font-size: 15px;
+            }
+
+        }
+
     </style>
+
 </head>
+
 <body>
-    
+
+    <!-- HEADER -->
+
     <header>
+
         <h1>Mariagrazia Cavallo</h1>
+
     </header>
 
+
+    <!-- NAVIGATION -->
+
     <nav aria-label="Main navigation">
-        <a href="Research.html">Research & Policy</a>
+
+        <a href="Research.html">Research &amp; Policy</a>
+
         <a href="Teaching.html">Teaching</a>
+
     </nav>
 
-    <main>
-        <div class="content-wrapper">
-            <div class="profile-section">
-                <img src="profile-photo.jpg" alt="Profile photo of Mariagrazia Cavallo, Senior Researcher in Economics" class="profile-photo">
-                <div class="cv-email-container">
-                   My CV is available <a href="Curriculum_Vitae_Mariagrazia_Cavallo_last (2).pdf" target="_blank"><span style="color: #80A8FF;">here</span></a>.</p> 
-                   <p>Email: <a href="mailto:Mariagrazia.Cavallo@unil.ch"><span style="color: #80A8FF;">Mariagrazia.Cavallo@unil.ch</span></a></p>
-                   <p>Bluesky: <span style="color: #80A8FF;">@mariagraziacavallo.bsky.social</span></a></p>
-                </div>
-            </div>
 
-            <div class="about-content">
-                <h2><span style="color:  #0474C4;">Hello, World!</span></h2>
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <div class="content-wrapper">
+
+
+            <!-- PROFILE AND CONTACT INFORMATION -->
+
+            <aside class="profile-section">
+
+                <img
+                    src="profile-photo.jpg"
+                    alt="Profile photo of Mariagrazia Cavallo, Senior Researcher in Economics"
+                    class="profile-photo"
+                >
+
+                <div class="cv-email-container">
+
+                    <!-- CURRICULUM VITAE -->
+
+                    <a
+                        class="cv-link"
+                        href="Curriculum_Vitae_Mariagrazia_Cavallo_last (2).pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Curriculum Vitae [PDF]
+                    </a>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="contact-item">
+
+                        <span class="contact-label">
+                            Email
+                        </span>
+
+                        <a href="mailto:Mariagrazia.Cavallo@unil.ch">
+                            Mariagrazia.Cavallo@unil.ch
+                        </a>
+
+                    </div>
+
+
+                    <!-- BLUESKY -->
+
+                    <div class="contact-item">
+
+                        <span class="contact-label">
+                            Bluesky
+                        </span>
+
+                        <a
+                            href="https://bsky.app/profile/mariagraziacavallo.bsky.social"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            @mariagraziacavallo.bsky.social
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <!-- ABOUT SECTION -->
+
+            <section class="about-content">
+
+                <h2>Hello, World!</h2>
+
                 <p>
-                    I am a Postdoctoral Scholar (Senior SNSF Researcher) at the <a href="https://www.unil.ch/hec/en/home/menuinst/faculte/departements/de.html" target="_blank"><span style="color: #80A8FF;">University of Lausanne</span></a>, working on Algorithmic Assistance in Market Design, and a Research Fellow at the <a href="https://www.liser.lu/" target="_blank"><span style="color: #80A8FF;"> Luxembourg Institute of Socio-Economic Research (LISER)</span></a>. I hold a PhD in Economics from the  <a href="https://www.bristol.ac.uk/economics/" target="_blank"><span style="color: #80A8FF;">University of Bristol</span></a>.</p> </p>
-                    My recent research focuses on the design of real-world matching markets, including teacher assignment in Italy and school choice in England. In my work I like integrating theoretical insights with empirical methods to study how policies and market institutions can be designed to create fairer and more efficient markets.
-                    <br><br>
-                    Fields: <span style="color: #0474C4;">Education</span>, <span style="color: #0474C4;">Matching</span>, <span style="color: #0474C4;">Market Design</span>, 
-                    <span style="color: #0474C4;">Computational Methods</span>.
-                    <br><br>
-                   <!--My recent research focuses on educational matching markets, such as <strong><span style="color:  #0474C4;">teacher assignment in Italy</span></strong> and <strong><span style="color:  #0474C4;">school choice in England</span></strong>. -->
-                   <br><br>
-                   <!-- In my work I like <strong><span style="color:  #0474C4;">integrating theoretical insights with empirical methods</span> </strong> drawn from applied microeconomics, structural econometrics, and machine learning to provide insights into how policies can be structured to create fair and efficient markets.-->
+
+                    I am a Postdoctoral Scholar
+                    (Senior SNSF Researcher) at the
+
+                    <a
+                        href="https://www.unil.ch/hec/en/home/menuinst/faculte/departements/de.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >University of Lausanne</a>,
+
+                    working on Algorithmic Assistance in Market Design,
+                    and a Research Fellow at the
+
+                    <a
+                        href="https://www.liser.lu/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Luxembourg Institute of Socio-Economic Research (LISER)</a>.
+
+                    I hold a PhD in Economics from the
+
+                    <a
+                        href="https://www.bristol.ac.uk/economics/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >University of Bristol</a>.
+
                 </p>
 
-                <img src="output6.png" alt="Research interests" class="paper-image"> 
-            </div>
+                <p>
+
+                    My recent research focuses on the design of
+                    real-world matching markets, including teacher
+                    assignment, school choice, college admissions, and public-sector worker assignment.
+
+                    In my work I like integrating theoretical insights
+                    with empirical methods to study how policies and
+                    market institutions can be designed to create
+                    fairer and more efficient markets.
+
+                </p>
+
+
+                <!-- RESEARCH FIELDS -->
+
+                <div class="research-fields">
+
+                    <h3>Research Fields</h3>
+
+                    <ul class="field-list" role="list">
+
+                       <li>Market Design</li>
+
+                        <li>Matching</li>
+
+                         <li>Education</li>
+
+                        <li>Computational Methods</li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- RESEARCH IMAGE -->
+
+                <img
+                    src="output6.png"
+                    alt="Research interests"
+                    class="paper-image"
+                >
+
+            </section>
+
         </div>
+
     </main>
 
-    <footer class="footer">
-        <p>&copy; 2026 Mariagrazia Cavallo. All rights reserved.</p>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Mariagrazia Cavallo. All rights reserved.
+        </p>
+
     </footer>
 
+
+    <!-- STRUCTURED DATA FOR SEARCH ENGINES -->
+
     <script type="application/ld+json">
+
     {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Mariagrazia Cavallo",
-      "jobTitle": "Senior Researcher",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "University of Lausanne"
-      },
-      "email": "Mariagrazia.Cavallo@unil.ch"
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mariagrazia Cavallo",
+        "jobTitle": "PostDoc",
+        "affiliation": {
+            "@type": "Organization",
+            "name": "University of Lausanne"
+        },
+        "email": "Mariagrazia.Cavallo@unil.ch"
     }
+
     </script>
 
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
